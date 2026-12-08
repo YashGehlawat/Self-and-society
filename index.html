@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Self & Society — 100% Exam Prep</title>
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --surface: #FFFFFF;
+    --surface-alt: #F3ECE2;
+    --text: #1F1D1A;
+    --muted: #645E56;
+    --accent: #B84A2C;
+    --accent-soft: #F9E9E4;
+    --ok: #2D6A4F;
+    --ok-soft: #E6F4EC;
+    --bad: #B02A37;
+    --bad-soft: #FCEBEC;
+    --border: #E5DDD2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .sub { font-size: 0.85rem; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  main { max-width: 980px; margin: 24px auto 60px; padding: 0 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    margin: 0 0 12px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1rem;
+    margin: 0 0 8px;
+    color: var(--accent);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .mod-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 16px;
+  }
+  .mod-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 6px;
+  }
+  .mod-box ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+  .mod-box li { margin-bottom: 4px; }
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: var(--surface-alt); font-weight: 700; }
+
+  /* Quiz UI */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn:hover { opacity: 0.92; }
+  .stats {
+    display: flex;
+    gap: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .stats span strong { color: var(--text); }
+  .progress-bar {
+    height: 7px;
+    background: var(--surface-alt);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .opt-list { display: grid; gap: 9px; }
+  .opt-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  .fib-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .fib-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.96rem;
+    background: var(--bg);
+  }
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.ok { display: block; background: var(--ok-soft); color: var(--ok); border: 1px solid #b7dfc9; }
+  .feedback.bad { display: block; background: var(--bad-soft); color: var(--bad); border: 1px solid #f1c0c5; }
+  .q-footer {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Flashcards */
+  .fc-wrap {
+    perspective: 1000px;
+    max-width: 680px;
+    margin: 0 auto 16px;
+  }
+  .fc-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 28px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .fc-card:hover { border-color: var(--accent); }
+  .fc-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 10px; }
+  .fc-front { font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; }
+  .fc-back { font-size: 1rem; color: var(--text); margin-top: 12px; display: none; }
+  .fc-card.flipped .fc-back { display: block; }
+  .fc-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .pill-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill {
+    padding: 5px 11px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Self &amp; Society — 100% Exam Prep</h1>
+      <div class="sub">Modules I–X + Slides (PERMA, Sukha/Ananda, STOP, East/West) + Giddens Structuration</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="mock">25-Q Mock Exam</button>
+      <button class="tab-btn" data-tab="drill">All 55 Questions</button>
+      <button class="tab-btn" data-tab="flashcards">Flashcards (30)</button>
+      <button class="tab-btn" data-tab="sheet">5-Min Cram Sheet</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- MOCK EXAM & FULL DRILL PANEL -->
+  <section id="panel-quiz" class="panel active">
+    <div class="controls">
+      <div class="stats">
+        <span>Mode: <strong id="mode-label">25-Q Exam Simulator</strong></span>
+        <span>Score: <strong id="score-val">0 / 0</strong></span>
+        <span>Missed: <strong id="missed-val">0</strong></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="btn-retry-missed" style="display:none;">Drill Missed Only</button>
+        <button class="btn btn-primary" id="btn-restart">New Shuffled Run</button>
+      </div>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+
+    <div class="card" id="quiz-card">
+      <div class="q-meta">
+        <span id="q-counter">Question 1 of 25</span>
+        <span class="badge" id="q-tag">Module I · MCQ</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div id="q-body"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="q-footer">
+        <span style="font-size:0.8rem;color:var(--muted);" id="q-hint">Press Enter to submit / Next</span>
+        <button class="btn btn-primary" id="btn-next" style="display:none;">Next Question →</button>
+      </div>
+    </div>
+
+    <div class="card" id="summary-card" style="display:none;text-align:center;">
+      <h2 id="sum-title">Run Complete!</h2>
+      <p id="sum-detail" style="font-size:1.05rem;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+        <button class="btn btn-primary" id="sum-retry-missed">Drill Missed Questions</button>
+        <button class="btn" id="sum-restart">Start Fresh Run</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS PANEL -->
+  <section id="panel-flashcards" class="panel">
+    <div class="controls">
+      <div class="stats">
+        <span>Card: <strong id="fc-pos">1 / 30</strong></span>
+        <span>Mastered: <strong id="fc-mastered">0</strong></span>
+      </div>
+      <button class="btn" id="fc-reset">Reset Deck</button>
+    </div>
+    <div class="fc-wrap">
+      <div class="fc-card" id="fc-card">
+        <div class="fc-label" id="fc-tag">Confused Pair</div>
+        <div class="fc-front" id="fc-front"></div>
+        <div class="fc-back" id="fc-back"></div>
+        <div style="margin-top:16px;font-size:0.78rem;color:var(--muted);">Click card or press Space to flip</div>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button class="btn" id="fc-again">Review Again</button>
+      <button class="btn btn-primary" id="fc-gotit">Got It ✓</button>
+    </div>
+  </section>
+
+  <!-- CRAM SHEET PANEL -->
+  <section id="panel-sheet" class="panel">
+    <div class="card">
+      <h2>12 Commonly Confused Term Pairs (Highest MCQ Weightage)</h2>
+      <table>
+        <thead><tr><th>Term A</th><th>Term B</th><th>Exact Exam Difference</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Self-esteem</strong></td><td><strong>Self-confidence</strong></td><td>Overall self-worth ("I am worthy") vs. belief in ability to do a specific task ("I can clear this viva").</td></tr>
+          <tr><td><strong>Personal identity</strong></td><td><strong>Social identity</strong></td><td>Unique individual traits/choices vs. identity from group membership (college, team, region).</td></tr>
+          <tr><td><strong>Conformity</strong></td><td><strong>Peer pressure</strong></td><td>Changing behaviour to fit in vs. active/forceful push from peers to comply.</td></tr>
+          <tr><td><strong>Hedonic wellbeing</strong></td><td><strong>Eudaimonic wellbeing</strong></td><td>Short-term pleasure &amp; avoiding pain vs. long-term meaning, purpose &amp; growth.</td></tr>
+          <tr><td><strong>Sukha</strong></td><td><strong>Ananda</strong></td><td>Temporary, external-dependent pleasure vs. lasting, internal fulfillment &amp; peace (Indian wisdom).</td></tr>
+          <tr><td><strong>Eustress</strong></td><td><strong>Distress</strong></td><td>Positive, motivating stress that sharpens focus vs. overwhelming, harmful stress causing burnout.</td></tr>
+          <tr><td><strong>Problem-focused coping</strong></td><td><strong>Emotion-focused coping</strong></td><td>Tackling the root stressor directly (timetable) vs. managing emotional reaction (music, journaling).</td></tr>
+          <tr><td><strong>Artha</strong></td><td><strong>Kama</strong></td><td>Responsible wealth, career &amp; material security vs. healthy desires, pleasure, art &amp; enjoyment.</td></tr>
+          <tr><td><strong>Empathy</strong></td><td><strong>Sympathy</strong></td><td>Stepping into someone's shoes &amp; feeling with them (cognitive + emotional) vs. feeling pity from afar.</td></tr>
+          <tr><td><strong>Forgiveness</strong></td><td><strong>Reconciliation</strong></td><td>One-sided internal choice to release resentment vs. two-way mutual effort to rebuild trust.</td></tr>
+          <tr><td><strong>Dreams</strong></td><td><strong>Goals</strong></td><td>Broad wishes with no plan/deadline vs. specific, measurable, time-bound targets.</td></tr>
+          <tr><td><strong>Needs vs. Wants</strong></td><td><strong>Rights vs. Duties</strong></td><td>Essentials (fees, food) vs. extras (sneakers) · Legal freedoms guaranteed vs. responsibilities owed to society.</td></tr>
+          <tr><td><strong>Self-reflection</strong></td><td><strong>Self-criticism</strong></td><td>Calmly examining actions to learn &amp; improve vs. harshly judging yourself without solutions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="mod-box">
+        <span class="mod-tag">Module I · Inner Self</span>
+        <h3>Discovering Who I Am</h3>
+        <ul>
+          <li><strong>Self-concept</strong>: mental picture of abilities, habits, roles; shaped by experience &amp; feedback.</li>
+          <li><strong>Self-awareness</strong>: observing thoughts, motives, behaviours honestly in real time.</li>
+          <li><strong>5 Identity Dimensions</strong>: Personal, Social, Academic/Professional, Relational, Aspirational.</li>
+          <li><strong>Emotional Iceberg</strong>: Visible anger often hides hurt, fear, rejection, disappointment.</li>
+          <li><strong>STOP Method</strong>: <strong>S</strong>top · <strong>T</strong>ake a breath · <strong>O</strong>bserve · <strong>P</strong>roceed (Reaction → Response).</li>
+          <li><strong>East vs. West</strong>: West = personal mind, thoughts as core, goal is self-actualization. India = timeless universal spirit, thoughts as tools/disturbances, goal is <em>Moksha</em> (liberation).</li>
+        </ul>
+      </div>
+
+      <div class="mod-box">
+        <span class="mod-tag">Module II · Outer Self + Giddens</span>
+        <h3>Connecting with the World</h3>
+        <ul>
+          <li><strong>Socialisation</strong>: lifelong learning of norms/values; <strong>family</strong> = primary agent.</li>
+          <li><strong>In-group bias</strong>: favouring own group ("us") and unfairly judging outsiders ("them").</li>
+          <li><strong>Digital footprint</strong> (permanent online trace) &amp; <strong>social comparison</strong> (real life vs. highlight reel).</li>
+          <li><strong>Giddens' Structuration Theory</strong>: <strong>Duality of Structure</strong> = structure is both <em>medium</em> and <em>outcome</em> of human action (Language analogy).</li>
+          <li><strong>Consciousness</strong>: <em>Practical</em> (unspoken daily routines) vs. <em>Discursive</em> (verbally explaining/reflecting).</li>
+          <li><strong>3 Institutional Dimensions</strong>: <em>Signification</em> (meaning/language), <em>Legitimation</em> (norms/laws), <em>Domination</em> (wealth/power resources).</li>
+        </ul>
+      </div>
+
+      <div class="mod-box">
+        <span class="mod-tag">Module III · Happiness I</span>
+        <h3>Science of Happiness - I</h3>
+        <ul>
+          <li><strong>Hedonic adaptation</strong>: returning to baseline happiness after positive/negative events.</li>
+          <li><strong>Broaden-and-Build Theory</strong> (<em>Barbara Fredrickson</em>): positive emotions broaden awareness &amp; build lasting resources (resilience, friendships).</li>
+          <li><strong>PERMA Model</strong> (<em>Martin Seligman</em>): <strong>P</strong>ositive Emotions, <strong>E</strong>ngagement, <strong>R</strong>elationships, <strong>M</strong>eaning, <strong>A</strong>ccomplishment.</li>
+          <li><strong>Prosocial behaviour</strong>: voluntary actions benefiting others (boosts your own wellbeing).</li>
+          <li><strong>Indian Wisdom</strong>: <em>Sukha</em> (temporary sense pleasure, Gita 5.22) vs. <em>Ananda</em> (inner bliss). Gita 2.48 (<em>Samatvam Yoga Uchyate</em> = equanimity); Buddha <em>Appa Deepo Bhava</em> (be a light unto yourself); Dhammapada 367 (craving = root of suffering); Taittiriya Upanishad 2.7 (<em>Brahmanandam Paramam Sukham</em>).</li>
+        </ul>
+      </div>
+
+      <div class="mod-box">
+        <span class="mod-tag">Module IV · Happiness II</span>
+        <h3>Emotional Wellbeing &amp; Stress</h3>
+        <ul>
+          <li><strong>Stressors</strong>: triggers causing stress (exams, deadlines, finances). <strong>Eustress</strong> (positive) vs. <strong>Distress</strong> (harmful).</li>
+          <li><strong>Coping</strong>: Problem-focused (fix root cause) vs. Emotion-focused (manage emotional reaction).</li>
+          <li><strong>Mindfulness</strong>: paying attention to the present moment intentionally &amp; without judgement. 1-min practice: <em>Breathe → Notice → Accept → Refocus</em>.</li>
+          <li><strong>5 Healthy Coping Tools</strong>: Mindfulness, Exercise, Sleep, Journaling, Talking (Social support).</li>
+          <li><strong>Happiness Plan (5 Pillars)</strong>: Mind, Emotion, Body, Connection, Purpose.</li>
+        </ul>
+      </div>
+
+      <div class="mod-box">
+        <span class="mod-tag">Module V · Purpose</span>
+        <h3>The Four Purusharthas</h3>
+        <ul>
+          <li><strong>Dharma</strong>: ethics, duty, righteousness, moral values (the foundation/boundary).</li>
+          <li><strong>Artha</strong>: material prosperity, career, financial security (must be guided by Dharma).</li>
+          <li><strong>Kama</strong>: healthy desires, pleasure, art, love, emotional fulfilment.</li>
+          <li><strong>Moksha</strong>: inner freedom, self-realisation, lasting peace (freedom from greed/fear).</li>
+          <li><strong>Key Principle</strong>: Pursue Artha &amp; Kama within Dharma, keeping Moksha as inner compass.</li>
+        </ul>
+      </div>
+
+      <div class="mod-box">
+        <span class="mod-tag">Module VI &amp; VII · Relationships</span>
+        <h3>Growing Together &amp; Conflict</h3>
+        <ul>
+          <li><strong>Cognitive empathy</strong> (understanding intellectually) vs. <strong>Emotional empathy</strong> (sharing feeling) vs. <strong>Sympathy</strong> (pity from afar).</li>
+          <li><strong>Active listening</strong> &amp; <strong>Paraphrasing</strong> (restating speaker's message in your own words).</li>
+          <li><strong>Healthy boundaries</strong>: clear limits on acceptable behaviour, time &amp; energy. <strong>Trust</strong> = honesty + keeping promises + confidentiality.</li>
+          <li><strong>Accountability</strong>: owning your part of the mistake instead of blaming.</li>
+          <li><strong>I-statements</strong> ("I feel unheard when...") vs. blaming "You-statements" — lowers defensiveness.</li>
+          <li><strong>Forgiveness</strong> (1-way release of anger) vs. <strong>Reconciliation</strong> (2-way rebuilding of trust).</li>
+        </ul>
+      </div>
+
+      <div class="mod-box">
+        <span class="mod-tag">Module VIII · Future</span>
+        <h3>Designing Your Future</h3>
+        <ul>
+          <li><strong>Dreams vs. Goals</strong>: broad wishes vs. specific, measurable, time-bound targets.</li>
+          <li><strong>Aptitude</strong> (natural ability to learn/do tasks), <strong>Adaptability</strong> (adjusting smoothly), <strong>Lifelong learning</strong> (updating skills continuously).</li>
+          <li><strong>Financial literacy</strong>: managing money wisely; separating <strong>Needs</strong> (essentials) vs. <strong>Wants</strong> (extras).</li>
+          <li><strong>Budgeting</strong> (planning before spending), <strong>Saving</strong>, and <strong>Emergency fund</strong> (safety net for unexpected medical/travel crises).</li>
+        </ul>
+      </div>
+
+      <div class="mod-box">
+        <span class="mod-tag">Module IX &amp; X · Citizenship &amp; Reflection</span>
+        <h3>From "I" to "We" &amp; Evolving</h3>
+        <ul>
+          <li><strong>Civic responsibility</strong>: duties keeping community fair, clean, functional; acting for the <strong>common good</strong>.</li>
+          <li><strong>Rights vs. Duties</strong>: legal freedoms guaranteed vs. moral/legal responsibilities owed in return.</li>
+          <li><strong>Integrity</strong>: doing the right thing even when nobody is watching.</li>
+          <li><strong>Self-reflection</strong> (calmly examining to improve) vs. <strong>Self-criticism</strong> (harsh judgement).</li>
+          <li><strong>Integration</strong> (connecting awareness, emotions, relationships, goals) &amp; <strong>Values alignment</strong> (daily choices matching core beliefs).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUESTIONS = [
+  // MODULE I
+  { mod: "Mod I", type: "fib", q: "Managing how you express your feelings instead of reacting impulsively (e.g., pausing and breathing before replying when furious) is called ________.", ans: ["emotional regulation", "self-regulation", "self regulation"], exp: "Emotional regulation is managing how you express an emotion once you recognise it." },
+  { mod: "Mod I", type: "mcq", q: "A student plays cricket with great assurance but constantly feels worthless because of their grades. This shows:", opts: ["High self-esteem, low self-confidence", "High self-confidence, low self-esteem", "High self-awareness, low emotional awareness", "Low self-concept, high self-esteem"], correct: 1, exp: "Self-confidence is task-specific (cricket), while self-esteem is overall self-worth." },
+  { mod: "Mod I", type: "mcq", q: "Which of the following best illustrates emotional awareness?", opts: ["Pausing to breathe before replying to an angry roommate", "Distinguishing whether you are feeling angry or actually embarrassed", "Setting a 5-day revision timetable", "Ignoring negative emotions to stay positive"], correct: 1, exp: "Emotional awareness is accurately recognising and naming what you are feeling." },
+  { mod: "Mod I", type: "mcq", q: "In the STOP method for moving from Reaction to Response, what does 'O' stand for?", opts: ["Overcome your feelings", "Observe what you are feeling and why", "Organise your thoughts logically", "Open up to a friend"], correct: 1, exp: "STOP = Stop, Take a breath, Observe (what am I feeling and why?), Proceed." },
+  { mod: "Mod I", type: "mcq", q: "In the Emotional Iceberg model from Module I, visible anger on the surface often masks which underlying feelings?", opts: ["Pride and excitement", "Hurt, fear, rejection, or disappointment", "Confidence and curiosity", "Apathy and boredom"], correct: 1, exp: "The Emotional Iceberg shows anger as the visible tip while hurt, fear, rejection, and disappointment sit underneath." },
+  { mod: "Mod I", type: "mcq", q: "How does the Indian perspective on the Inner Self differ from the Western perspective?", opts: ["West views self as timeless spirit; India views it as personal mind", "West aims for self-actualization; India aims for spiritual freedom and liberation (Moksha)", "India treats thoughts as the core of who you are; West treats thoughts as disturbances", "Both view self-expression as the sole ultimate goal"], correct: 1, exp: "Western lens: personal mind, thoughts as core, goal = self-actualization. Indian lens: timeless universal spirit, thoughts as tools/disturbances, goal = Moksha." },
+  { mod: "Mod I", type: "fib", q: "The mental picture you hold about your abilities, habits, roles, and personality is called your ________.", ans: ["self-concept", "self concept"], exp: "Self-concept is the mental picture of who you are, shaped by experience, feedback, and reflection." },
+  { mod: "Mod I", type: "mcq", q: "Noticing in real time that you procrastinate before exams because you fear failure is an example of:", opts: ["Self-criticism", "Self-awareness", "Self-esteem", "Conformity"], correct: 1, exp: "Self-awareness is observing your own thoughts, behaviours, and motives honestly in real time." },
+
+  // MODULE II + GIDDENS
+  { mod: "Mod II", type: "fib", q: "A student skips an afternoon lecture only because all four roommates decided to go to a movie. Changing behaviour to match a group is called ________.", ans: ["conformity"], exp: "Conformity is adjusting your behaviour to fit in with a group." },
+  { mod: "Mod II", type: "fib", q: "Favouring your own group ('us') and unfairly judging outsiders ('them') is known as ________.", ans: ["in-group bias", "ingroup bias", "in group bias"], exp: "In-group bias happens when group pride turns into unfair favouritism toward one's own group." },
+  { mod: "Mod II", type: "mcq", q: "Which is the primary agent of socialisation?", opts: ["Social media", "College peers", "Family", "Employers"], correct: 2, exp: "Family is our primary agent of socialisation; peers become major influences in young adulthood." },
+  { mod: "Mod II", type: "mcq", q: "Cheering for your college cricket team reflects ______, whereas choosing your favourite book reflects ______.", opts: ["Personal identity; social identity", "Social identity; personal identity", "Conformity; peer pressure", "In-group bias; empathy"], correct: 1, exp: "Social identity comes from group membership; personal identity comes from unique individual traits and choices." },
+  { mod: "Mod II", type: "mcq", q: "Measuring your real, messy everyday life against someone else's curated social media highlight reel is called:", opts: ["Digital footprint", "Social comparison", "In-group bias", "Self-categorisation"], correct: 1, exp: "Social comparison is measuring your real life against others' filtered highlight reels." },
+  { mod: "Mod II", type: "fib", q: "Every photo, comment, and post you share online creates a permanent ________ that future employers or colleges can see.", ans: ["digital footprint"], exp: "A digital footprint is the lasting trace of everything you post, like, or share online." },
+  { mod: "Mod II · Giddens", type: "mcq", q: "What is the centerpiece of Anthony Giddens' Structuration Theory?", opts: ["Structural determinism", "Methodological individualism", "Duality of structure", "Broaden-and-build duality"], correct: 2, exp: "Giddens' 'duality of structure' states that social structures are both the medium and the outcome of human practices." },
+  { mod: "Mod II · Giddens", type: "mcq", q: "In Giddens' theory, unspoken everyday routines we perform without thinking (like waiting in line or locking a door) belong to:", opts: ["Discursive consciousness", "Practical consciousness", "Legitimation structure", "Signification consciousness"], correct: 1, exp: "Practical consciousness = unspoken instinctual routines; Discursive consciousness = ability to verbally explain and reflect on choices." },
+  { mod: "Mod II · Giddens", type: "mcq", q: "Which of the following is NOT one of Giddens' three institutional dimensions of social structure?", opts: ["Signification (meaning & language)", "Legitimation (norms, values & laws)", "Domination (distribution of wealth & power)", "Conformity (peer group compliance)"], correct: 3, exp: "Giddens' three dimensions of structure are Signification, Legitimation, and Domination." },
+
+  // MODULE III
+  { mod: "Mod III", type: "fib", q: "Returning to a baseline level of happiness after a positive or negative event (like getting a new phone and feeling normal again in 3 days) is called ________.", ans: ["hedonic adaptation"], exp: "Hedonic adaptation is our natural tendency to return to a baseline happiness level once novelty fades." },
+  { mod: "Mod III", type: "mcq", q: "Organising a college blood-donation camp or mastering a difficult skill gives which type of wellbeing?", opts: ["Hedonic wellbeing", "Eudaimonic wellbeing", "Hedonic adaptation", "Sukha"], correct: 1, exp: "Eudaimonic wellbeing comes from meaning, purpose, and personal growth, and lasts longer than hedonic pleasure." },
+  { mod: "Mod III", type: "mcq", q: "Whose 'Broaden-and-Build Theory' states that positive emotions expand awareness and build lasting personal resources like resilience?", opts: ["Martin Seligman", "Anthony Giddens", "Barbara Fredrickson", "Abraham Maslow"], correct: 2, exp: "Barbara Fredrickson proposed the Broaden-and-Build Theory of positive emotions." },
+  { mod: "Mod III", type: "mcq", q: "In Martin Seligman's PERMA model of flourishing, what does 'E' stand for?", opts: ["Empathy", "Engagement", "Eudaimonia", "Emotional regulation"], correct: 1, exp: "PERMA = Positive Emotions, Engagement, Relationships, Meaning, Accomplishment." },
+  { mod: "Mod III", type: "fib", q: "Voluntary actions intended to benefit others, such as sharing notes or helping a classmate, are called ________ behaviour.", ans: ["prosocial", "pro-social", "prosocial behaviour", "prosocial behavior"], exp: "Prosocial behaviour strengthens connection and boosts your own wellbeing." },
+  { mod: "Mod III", type: "mcq", q: "In Indian wisdom, how does Ananda differ from Sukha?", opts: ["Sukha is inner fulfillment; Ananda is fleeting sense pleasure", "Sukha is temporary pleasure dependent on external conditions; Ananda is stable inner fulfillment", "Both are purely material pleasures", "Ananda requires achieving external wealth first"], correct: 1, exp: "Sukha = temporary, external-dependent pleasure; Ananda = stable inner fulfillment arising from within." },
+  { mod: "Mod III", type: "mcq", q: "Which Indian text states 'Samatvam Yoga Uchyate' (remaining even-minded in success and failure is Yoga)?", opts: ["Dhammapada 367", "Taittiriya Upanishad 2.7", "Bhagavad Gita 2.48", "Metta Sutta"], correct: 2, exp: "Bhagavad Gita 2.48 teaches performing duty without attachment and staying even-minded in success and failure." },
+  { mod: "Mod III", type: "mcq", q: "Which statement is a REALITY (not a myth) about happiness from the Science of Happiness slides?", opts: ["Money guarantees lasting happiness", "Happy people never struggle or feel sad", "Happiness also supports success", "Happiness is purely a matter of luck"], correct: 2, exp: "Reality: Money helps up to a point; happiness supports success; happy people feel all emotions; happiness can be intentionally cultivated." },
+
+  // MODULE IV
+  { mod: "Mod IV", type: "fib", q: "Paying attention to the present moment intentionally and without judgement is called ________.", ans: ["mindfulness"], exp: "Mindfulness brings focus back to right now without judging your thoughts or feelings." },
+  { mod: "Mod IV", type: "fib", q: "Instead of panicking about a tough syllabus, a student makes a 5-day revision timetable. Directly addressing the source of stress is ________ coping.", ans: ["problem-focused", "problem focused", "problem-focused coping", "problem focused coping"], exp: "Problem-focused coping tackles the root stressor directly." },
+  { mod: "Mod IV", type: "mcq", q: "Feeling butterflies that sharpen your focus before a cricket match or stage performance is an example of:", opts: ["Distress", "Eustress", "Emotion-focused coping", "Burnout"], correct: 1, exp: "Eustress is positive, motivating stress that improves performance; distress is overwhelming, harmful stress." },
+  { mod: "Mod IV", type: "mcq", q: "Listening to calming music or journaling when a stressful situation cannot be changed immediately is:", opts: ["Problem-focused coping", "Emotion-focused coping", "Hedonic adaptation", "Distress"], correct: 1, exp: "Emotion-focused coping manages the emotional reaction itself when the stressor can't be fixed right away." },
+  { mod: "Mod IV", type: "mcq", q: "Which sequence correctly represents the 1-Minute Mindfulness Practice from Science of Happiness II?", opts: ["Stop → Think → Judge → Act", "Breathe → Notice → Accept → Refocus", "Name → Blame → Pause → React", "Sleep → Exercise → Journal → Talk"], correct: 1, exp: "The 1-Minute Mindfulness Practice is Breathe → Notice → Accept → Refocus." },
+  { mod: "Mod IV", type: "mcq", q: "Which five pillars make up the personal Happiness Plan in Module IV slides?", opts: ["Dharma, Artha, Kama, Moksha, Yoga", "Mind, Emotion, Body, Connection, Purpose", "Positive emotions, Engagement, Relationships, Meaning, Accomplishment", "Sleep, Money, Grades, Friends, Travel"], correct: 1, exp: "The Happiness Plan pillars are Mind, Emotion, Body, Connection, and Purpose." },
+
+  // MODULE V
+  { mod: "Mod V", type: "fib", q: "Among the four Purusharthas, ________ stands for ethics, duty, righteousness, and moral values.", ans: ["dharma"], exp: "Dharma is ethical conduct and duty—like refusing to cheat in an exam." },
+  { mod: "Mod V", type: "mcq", q: "Studying for a degree to build a stable career reflects ______, whereas attending a college music concert with friends reflects ______.", opts: ["Kama; Artha", "Artha; Kama", "Dharma; Moksha", "Moksha; Artha"], correct: 1, exp: "Artha = wealth, career, material security; Kama = healthy pleasure, aesthetics, enjoyment." },
+  { mod: "Mod V", type: "fib", q: "In the Purusharthas, inner freedom, self-realisation, and lasting peace from greed and fear is called ________.", ans: ["moksha"], exp: "Moksha is inner liberation—not letting self-worth be controlled by marks, money, or opinions." },
+  { mod: "Mod V", type: "mcq", q: "According to the Purusharthas framework, how should Artha and Kama be pursued?", opts: ["Without any limits", "Within the boundaries of Dharma, keeping Moksha as an inner compass", "Only after retirement", "By rejecting all material needs"], correct: 1, exp: "Balance is key: pursue Artha and Kama ethically (guided by Dharma) with Moksha as the inner compass." },
+
+  // MODULE VI
+  { mod: "Mod VI", type: "fib", q: "Restating what a speaker said in your own words to confirm you understood correctly is called ________.", ans: ["paraphrasing"], exp: "Paraphrasing is a core active listening technique." },
+  { mod: "Mod VI", type: "mcq", q: "Understanding intellectually why a remark hurt your friend is ______, whereas actually feeling their sadness with them is ______.", opts: ["Sympathy; empathy", "Cognitive empathy; emotional empathy", "Emotional empathy; cognitive empathy", "Paraphrasing; active listening"], correct: 1, exp: "Cognitive empathy = intellectual understanding; Emotional empathy = sharing the feeling; Sympathy = pity from a distance." },
+  { mod: "Mod VI", type: "mcq", q: "Saying 'I'm sorry for your loss' from a distance without stepping into the person's shoes is an example of:", opts: ["Cognitive empathy", "Emotional empathy", "Sympathy", "Active listening"], correct: 2, exp: "Sympathy is feeling pity or sorrow for someone from the outside/distance." },
+  { mod: "Mod VI", type: "mcq", q: "Saying 'I can't lend my notes tonight because I'm studying, but you can take them tomorrow' demonstrates:", opts: ["Selfishness", "A healthy boundary", "In-group bias", "Peer pressure"], correct: 1, exp: "Healthy boundaries are clear, respectful limits on your time, energy, and acceptable behaviour." },
+
+  // MODULE VII
+  { mod: "Mod VII", type: "fib", q: "Using ________ ('I feel unheard when I'm interrupted') instead of blaming 'You-statements' lowers defensiveness in conflict.", ans: ["i-statements", "i statements", "i-statement", "i statement"], exp: "I-statements express your feelings without attacking the other person." },
+  { mod: "Mod VII", type: "mcq", q: "You let go of anger toward a toxic ex-friend for your own peace of mind, but choose not to let them back into your life. This is:", opts: ["Reconciliation without forgiveness", "Forgiveness without reconciliation", "Accountability", "Avoidance"], correct: 1, exp: "Forgiveness is a one-sided internal choice; reconciliation is a two-way effort to rebuild trust." },
+  { mod: "Mod VII", type: "fib", q: "Owning up to your part of a mistake in a group project instead of blaming teammates is called ________.", ans: ["accountability"], exp: "Accountability means taking responsibility for your own actions." },
+  { mod: "Mod VII", type: "mcq", q: "Which of the following is a clear sign of an UNHEALTHY relationship?", opts: ["Setting clear time boundaries", "Using I-statements during disagreements", "Control, constant criticism, guilt-tripping, or one-sided effort", "Taking a pause to calm down before talking"], correct: 2, exp: "Healthy relationships rely on mutual respect, open communication, and shared effort." },
+
+  // MODULE VIII
+  { mod: "Mod VIII", type: "fib", q: "Money set aside in a separate account strictly for unexpected medical or travel crises is called an ________.", ans: ["emergency fund", "emergency funds"], exp: "An emergency fund acts as a financial safety net for unforeseen expenses." },
+  { mod: "Mod VIII", type: "mcq", q: "'I want to be successful in tech' vs. 'I will finish a Python course and build two projects by June' illustrates:", opts: ["Needs vs. Wants", "Dreams vs. Goals", "Aptitude vs. Adaptability", "Budgeting vs. Saving"], correct: 1, exp: "Dreams are broad wishes without a plan; goals are specific, measurable, and time-bound." },
+  { mod: "Mod VIII", type: "mcq", q: "Your natural ability to learn or perform certain tasks is called your:", opts: ["Adaptability", "Aptitude", "Financial literacy", "Values alignment"], correct: 1, exp: "Aptitude is natural ability; adaptability is adjusting smoothly to change; lifelong learning is continuous skill updating." },
+  { mod: "Mod VIII", type: "mcq", q: "In financial literacy, planning where your money will go BEFORE you spend it is called:", opts: ["Saving", "Budgeting", "Emergency funding", "Responsible consumption"], correct: 1, exp: "Budgeting is proactively planning allocation before spending." },
+  { mod: "Mod VIII", type: "mcq", q: "Hostel fees, textbooks, and meals are ______, whereas branded sneakers and late-night pizzas are ______.", opts: ["Wants; needs", "Needs; wants", "Goals; dreams", "Assets; emergencies"], correct: 1, exp: "Separating essentials (needs) from optional extras (wants) is step 1 of financial literacy." },
+
+  // MODULE IX
+  { mod: "Mod IX", type: "fib", q: "Returning a lost wallet with all the cash untouched—doing the right thing even when nobody is watching—is called ________.", ans: ["integrity"], exp: "Integrity is acting honestly and morally even when unmonitored." },
+  { mod: "Mod IX", type: "mcq", q: "Choosing actions that benefit the entire community rather than just yourself means acting for the:", opts: ["In-group", "Common good", "Personal identity", "Hedonic baseline"], correct: 1, exp: "Responsible citizenship means acting for the common good." },
+  { mod: "Mod IX", type: "mcq", q: "Having the right to clean public spaces comes with the duty not to litter them. This best shows:", opts: ["Rights exist independently of duties", "Rights and duties go hand in hand in civic responsibility", "Nation building is only the government's job", "Conformity to social norms"], correct: 1, exp: "When citizens demand rights while ignoring duties, society weakens." },
+
+  // MODULE X
+  { mod: "Mod X", type: "fib", q: "Making sure your daily choices and career plans actually match your core principles and beliefs is called ________.", ans: ["values alignment", "value alignment"], exp: "Values alignment connects what you say you care about with how you actually act." },
+  { mod: "Mod X", type: "mcq", q: "Asking 'Why did I lose focus this week and how can I fix it?' instead of saying 'I am useless' shows:", opts: ["Self-criticism vs. self-reflection", "Self-reflection vs. self-criticism", "Self-esteem vs. self-confidence", "Integration vs. conformity"], correct: 1, exp: "Self-reflection calmly examines actions to improve; self-criticism harshly judges without solutions." },
+  { mod: "Mod X", type: "fib", q: "Connecting your self-awareness, emotional skills, relationships, and future goals into one coherent picture is called ________.", ans: ["integration"], exp: "Integration brings all modules of self-discovery together into how you live." },
+  { mod: "Mod X", type: "mcq", q: "What does moving from 'I' to 'We' represent in Modules IX and X?", opts: ["Losing your personal identity to peer pressure", "Using personal growth, skills, and stability to contribute meaningfully to society", "Focusing only on academic grades", "Comparing yourself with others on social media"], correct: 1, exp: "True maturity turns inner growth into positive contribution to the wider community." }
+];
+
+const FLASHCARDS = [
+  { tag: "Confused Pair · Mod I", front: "Self-Esteem vs. Self-Confidence", back: "Self-esteem = overall self-worth ('I am worthy'). Self-confidence = belief in ability to do a specific task ('I can clear this viva')." },
+  { tag: "Slide Model · Mod I", front: "STOP Method (Emotional Regulation)", back: "Stop (don't react) → Take a breath (create space) → Observe (what am I feeling & why?) → Proceed (choose thoughtful response)." },
+  { tag: "Slide Model · Mod I", front: "East vs. West Perspective on Self", back: "West: personal mind, thoughts as core, goal = self-actualization. India: timeless universal spirit, thoughts as tools/disturbances, goal = Moksha (liberation)." },
+  { tag: "Slide Model · Mod I", front: "The Emotional Iceberg", back: "Visible surface = Anger. Underneath = Hurt, Fear, Rejection, Disappointment." },
+  { tag: "Slide Model · Mod I", front: "5 Dimensions of Identity", back: "Personal Self, Social Self, Academic/Professional, Relational Self, Aspirational Self." },
+  { tag: "Confused Pair · Mod II", front: "Personal Identity vs. Social Identity", back: "Personal = unique traits & choices (introvert, sketching). Social = belonging to a group (B.Tech student, hostel, team)." },
+  { tag: "Confused Pair · Mod II", front: "Conformity vs. Peer Pressure", back: "Conformity = changing behaviour to fit in. Peer pressure = active, forceful push from peers to comply." },
+  { tag: "Key Term · Mod II", front: "In-Group Bias", back: "Favouring your own group ('us') and unfairly judging outsiders ('them')." },
+  { tag: "Giddens Reading", front: "Duality of Structure (Giddens)", back: "Social structures are BOTH the medium (rules/resources enabling action) AND the outcome (recreated daily by human agents). Analogy: English language." },
+  { tag: "Giddens Reading", front: "Practical vs. Discursive Consciousness", back: "Practical = unspoken everyday routines (waiting in line). Discursive = ability to verbally explain, rationalize & reflect on choices." },
+  { tag: "Giddens Reading", front: "Giddens' 3 Institutional Dimensions", back: "Signification (meaning/language), Legitimation (moral norms/laws), Domination (material wealth & political power resources)." },
+  { tag: "Confused Pair · Mod III", front: "Hedonic vs. Eudaimonic Wellbeing", back: "Hedonic = short-term pleasure & avoiding pain. Eudaimonic = long-term meaning, purpose & personal growth." },
+  { tag: "Key Term · Mod III", front: "Hedonic Adaptation", back: "Natural tendency to return to a baseline happiness level after positive or negative events once novelty wears off." },
+  { tag: "Theorist · Mod III", front: "Barbara Fredrickson's Theory", back: "Broaden-and-Build Theory: positive emotions broaden awareness/creativity and build lasting resources like resilience & friendships." },
+  { tag: "Slide Model · Mod III", front: "Martin Seligman's PERMA Model", back: "P = Positive Emotions, E = Engagement, R = Relationships, M = Meaning, A = Accomplishment." },
+  { tag: "Indian Wisdom · Mod III", front: "Sukha vs. Ananda", back: "Sukha = temporary, external-dependent pleasure (Gita 5.22). Ananda = stable inner fulfillment independent of externals (Taittiriya Upanishad 2.7)." },
+  { tag: "Scriptures · Mod III", front: "Key Quotes: Gita 2.48 & Buddha", back: "Gita 2.48: 'Samatvam Yoga Uchyate' (equanimity in success/failure). Buddha: 'Appa Deepo Bhava' (be a light unto yourself); Dhammapada 367 (craving = root of suffering)." },
+  { tag: "Confused Pair · Mod IV", front: "Eustress vs. Distress", back: "Eustress = positive, motivating stress that sharpens focus. Distress = excessive, overwhelming stress causing anxiety & burnout." },
+  { tag: "Confused Pair · Mod IV", front: "Problem-Focused vs. Emotion-Focused Coping", back: "Problem-focused = fixing root stressor (timetable). Emotion-focused = managing emotional reaction (music, journaling, talking)." },
+  { tag: "Slide Model · Mod IV", front: "Mindfulness & 1-Minute Practice", back: "Paying attention to the present moment intentionally & without judgement. Steps: Breathe → Notice → Accept → Refocus." },
+  { tag: "Slide Model · Mod IV", front: "Happiness Plan (5 Pillars)", back: "Mind, Emotion, Body, Connection, Purpose." },
+  { tag: "Module V", front: "The 4 Purusharthas", back: "Dharma (ethics/duty), Artha (responsible wealth/career), Kama (healthy desires/enjoyment), Moksha (inner freedom/peace)." },
+  { tag: "Confused Pair · Mod VI", front: "Cognitive Empathy vs. Emotional Empathy vs. Sympathy", back: "Cognitive = understanding intellectually. Emotional = feeling with them. Sympathy = feeling pity from a distance." },
+  { tag: "Key Term · Mod VI", front: "Paraphrasing", back: "Restating the speaker's message in your own words during active listening to confirm understanding." },
+  { tag: "Confused Pair · Mod VII", front: "Forgiveness vs. Reconciliation", back: "Forgiveness = one-sided internal choice to let go of anger. Reconciliation = two-way mutual effort to rebuild trust." },
+  { tag: "Key Term · Mod VII", front: "I-Statements vs. You-Statements", back: "I-statements ('I feel unheard when...') express feelings without blaming, lowering defensiveness during conflict resolution." },
+  { tag: "Confused Pair · Mod VIII", front: "Dreams vs. Goals", back: "Dreams = broad wishes without plan/deadline. Goals = specific, measurable, time-bound actionable targets." },
+  { tag: "Key Terms · Mod VIII", front: "Aptitude, Budgeting & Emergency Fund", back: "Aptitude = natural ability. Budgeting = planning where money goes before spending. Emergency fund = money reserved for unforeseen crises." },
+  { tag: "Confused Pair · Mod IX", front: "Rights vs. Duties & Integrity", back: "Rights = legal freedoms guaranteed. Duties = responsibilities owed to society. Integrity = doing the right thing even when nobody is watching." },
+  { tag: "Confused Pair · Mod X", front: "Self-Reflection vs. Self-Criticism & Values Alignment", back: "Self-reflection = calmly examining actions to improve; Self-criticism = harsh judgement. Values alignment = matching daily choices to core beliefs." }
+];
+
+// State
+let currentMode = "mock"; // 'mock' (25Q: 15 MCQ + 10 FIB) or 'drill' (all 55)
+let queue = [];
+let idx = 0;
+let score = 0;
+let answered = 0;
+let missed = [];
+let locked = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function normalize(s) {
+  return s.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, " ");
+}
+
+function buildQueue(mode, customList = null) {
+  if (customList) {
+    queue = shuffle(customList);
+  } else if (mode === "mock") {
+    const mcqs = shuffle(QUESTIONS.filter(q => q.type === "mcq")).slice(0, 15);
+    const fibs = shuffle(QUESTIONS.filter(q => q.type === "fib")).slice(0, 10);
+    queue = shuffle([...mcqs, ...fibs]);
+  } else {
+    queue = shuffle(QUESTIONS);
+  }
+  idx = 0; score = 0; answered = 0; missed = []; locked = false;
+  document.getElementById("summary-card").style.display = "none";
+  document.getElementById("quiz-card").style.display = "block";
+  document.getElementById("btn-retry-missed").style.display = "none";
+  document.getElementById("mode-label").textContent = customList
+    ? `Missed Drill (${queue.length}Q)`
+    : mode === "mock" ? "25-Q Exam Simulator (15 MCQ + 10 FIB)" : `Full Bank (${QUESTIONS.length}Q)`;
+  renderQuestion();
+}
+
+function updateStats() {
+  document.getElementById("score-val").textContent = `${score} / ${answered}`;
+  document.getElementById("missed-val").textContent = missed.length;
+  document.getElementById("prog-fill").style.width = `${(idx / queue.length) * 100}%`;
+  document.getElementById("btn-retry-missed").style.display = missed.length > 0 ? "inline-block" : "none";
+}
+
+function renderQuestion() {
+  updateStats();
+  if (idx >= queue.length) {
+    document.getElementById("prog-fill").style.width = "100%";
+    document.getElementById("quiz-card").style.display = "none";
+    const sc = document.getElementById("summary-card");
+    sc.style.display = "block";
+    const pct = Math.round((score / queue.length) * 100);
+    document.getElementById("sum-title").textContent = pct === 100 ? "100% — Exam Ready!" : `Score: ${score} / ${queue.length} (${pct}%)`;
+    document.getElementById("sum-detail").textContent = missed.length === 0
+      ? "Zero mistakes. You nailed every single concept in this run."
+      : `You missed ${missed.length} question${missed.length > 1 ? "s" : ""}. Hit 'Drill Missed Questions' to lock them in.`;
+    document.getElementById("sum-retry-missed").style.display = missed.length > 0 ? "inline-block" : "none";
+    return;
+  }
+
+  locked = false;
+  const item = queue[idx];
+  document.getElementById("q-counter").textContent = `Question ${idx + 1} of ${queue.length}`;
+  document.getElementById("q-tag").textContent = `${item.mod} · ${item.type === "mcq" ? "MCQ" : "Fill-in-the-Blank"}`;
+  document.getElementById("q-text").textContent = item.q;
+  const fb = document.getElementById("q-feedback");
+  fb.className = "feedback"; fb.textContent = "";
+  document.getElementById("btn-next").style.display = "none";
+
+  const body = document.getElementById("q-body");
+  body.innerHTML = "";
+
+  if (item.type === "mcq") {
+    const list = document.createElement("div");
+    list.className = "opt-list";
+    item.opts.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+      b.onclick = () => checkMCQ(i, b, list, item);
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+  } else {
+    const row = document.createElement("div");
+    row.className = "fib-row";
+    const inp = document.createElement("input");
+    inp.className = "fib-input";
+    inp.placeholder = "Type the exact keyword...";
+    inp.id = "fib-inp";
+    const btn = document.createElement("button");
+    btn.className = "btn btn-primary";
+    btn.textContent = "Check Answer";
+    btn.onclick = () => checkFIB(inp, btn, item);
+    row.appendChild(inp);
+    row.appendChild(btn);
+    body.appendChild(row);
+    setTimeout(() => inp.focus(), 30);
+  }
+}
+
+function checkMCQ(choice, btn, list, item) {
+  if (locked) return;
+  locked = true;
+  answered++;
+  const buttons = list.querySelectorAll(".opt-btn");
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.correct) b.classList.add("correct");
+  });
+  const fb = document.getElementById("q-feedback");
+  if (choice === item.correct) {
+    score++;
+    fb.className = "feedback ok";
+    fb.textContent = `✓ Correct! ${item.exp}`;
+  } else {
+    btn.classList.add("wrong");
+    missed.push(item);
+    fb.className = "feedback bad";
+    fb.textContent = `✗ Incorrect. Answer: ${item.opts[item.correct]} — ${item.exp}`;
+  }
+  document.getElementById("btn-next").style.display = "inline-block";
+  updateStats();
+}
+
+function checkFIB(inp, btn, item) {
+  if (locked) return;
+  const val = normalize(inp.value);
+  if (!val) return;
+  locked = true;
+  inp.disabled = true;
+  btn.disabled = true;
+  answered++;
+  const ok = item.ans.some(a => normalize(a) === val);
+  const fb = document.getElementById("q-feedback");
+  if (ok) {
+    score++;
+    fb.className = "feedback ok";
+    fb.textContent = `✓ Correct! (${item.ans[0]}) — ${item.exp}`;
+  } else {
+    missed.push(item);
+    fb.className = "feedback bad";
+    fb.textContent = `✗ Expected: "${item.ans[0]}" — ${item.exp}`;
+  }
+  document.getElementById("btn-next").style.display = "inline-block";
+  updateStats();
+}
+
+document.getElementById("btn-next").onclick = () => { idx++; renderQuestion(); };
+document.getElementById("btn-restart").onclick = () => buildQueue(currentMode);
+document.getElementById("sum-restart").onclick = () => buildQueue(currentMode);
+document.getElementById("btn-retry-missed").onclick = () => { if (missed.length) buildQueue(currentMode, missed); };
+document.getElementById("sum-retry-missed").onclick = () => { if (missed.length) buildQueue(currentMode, missed); };
+
+// Flashcards
+let fcQueue = [...FLASHCARDS];
+let fcMastered = 0;
+
+function renderFC() {
+  const card = document.getElementById("fc-card");
+  card.classList.remove("flipped");
+  document.getElementById("fc-mastered").textContent = `${fcMastered} / ${FLASHCARDS.length}`;
+  if (fcQueue.length === 0) {
+    document.getElementById("fc-pos").textContent = "Done!";
+    document.getElementById("fc-tag").textContent = "100% Mastered";
+    document.getElementById("fc-front").textContent = "All 30 high-yield flashcards mastered!";
+    document.getElementById("fc-back").textContent = "Hit Reset Deck if you want another rapid round.";
+    card.classList.add("flipped");
+    return;
+  }
+  const c = fcQueue[0];
+  document.getElementById("fc-pos").textContent = `${fcQueue.length} left`;
+  document.getElementById("fc-tag").textContent = c.tag;
+  document.getElementById("fc-front").textContent = c.front;
+  document.getElementById("fc-back").textContent = c.back;
+}
+
+document.getElementById("fc-card").onclick = () => {
+  document.getElementById("fc-card").classList.toggle("flipped");
+};
+document.getElementById("fc-gotit").onclick = () => {
+  if (!fcQueue.length) return;
+  fcQueue.shift();
+  fcMastered++;
+  renderFC();
+};
+document.getElementById("fc-again").onclick = () => {
+  if (!fcQueue.length) return;
+  const c = fcQueue.shift();
+  fcQueue.splice(Math.min(3, fcQueue.length), 0, c);
+  renderFC();
+};
+document.getElementById("fc-reset").onclick = () => {
+  fcQueue = shuffle(FLASHCARDS);
+  fcMastered = 0;
+  renderFC();
+};
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const t = btn.dataset.tab;
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    if (t === "mock" || t === "drill") {
+      document.getElementById("panel-quiz").classList.add("active");
+      currentMode = t;
+      buildQueue(t);
+    } else if (t === "flashcards") {
+      document.getElementById("panel-flashcards").classList.add("active");
+      renderFC();
+    } else {
+      document.getElementById("panel-sheet").classList.add("active");
+    }
+  };
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  const quizActive = document.getElementById("panel-quiz").classList.contains("active");
+  const fcActive = document.getElementById("panel-flashcards").classList.contains("active");
+  if (quizActive && e.key === "Enter") {
+    if (locked && document.getElementById("btn-next").style.display !== "none") {
+      idx++; renderQuestion();
+    } else {
+      const inp = document.getElementById("fib-inp");
+      if (inp && document.activeElement === inp) {
+        const btn = inp.nextElementSibling;
+        if (btn) btn.click();
+      }
+    }
+  }
+  if (fcActive && e.code === "Space") {
+    e.preventDefault();
+    document.getElementById("fc-card").classList.toggle("flipped");
+  }
+});
+
+buildQueue("mock");
+renderFC();
+</script>
+</body>
+</html>
